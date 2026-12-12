@@ -21,7 +21,7 @@ http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/cu
 	<configuration-properties
 		doc:name="Configuration properties"
 		doc:id="5e893985-a01e-4b24-a526-1c05378bb6a0"
-		file="properties/${env}-properties.yaml" />
+		file="properties/${mule.env}-properties.yaml" />
 	<http:request-config name="mockHttpsRequest"
 		doc:name="HTTPS Request configuration"
 		doc:id="5b8efa0f-b1e8-426c-97ce-c23e5b4cb562">
@@ -49,7 +49,7 @@ http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/cu
 	<secure-properties:config
 		name="Secure_Properties_Config" doc:name="Secure Properties Config"
 		doc:id="9f2c29d0-a3f2-486b-b736-99ff50704b8f"
-		file="properties/${env}-secure-properties.yaml" key="${encrypt.key}">
+		file="properties/${mule.env}-secure-properties.yaml" key="${encrypt.key}">
 		<secure-properties:encrypt
 			algorithm="Blowfish" />
 	</secure-properties:config>
