@@ -8,8 +8,7 @@
   "secureProperties": [],
   "supportedJavaVersions": [],
   "redeploymentEnabled": true,
-  "name": "com.mycompany:ntn-accounts-salesforce-jde-sync-eapi:1.0.0-rc8",
-  "minMuleVersion": "4.5.0",
+  "minMuleVersion": "4.9.0",
   "requiredProduct": "MULE_EE",
   "classLoaderModelLoaderDescriptor": {
     "id": "mule",
@@ -64,12 +63,34 @@
         "properties/prod-properties.yaml",
         "properties/prod-secure-properties.yaml",
         "properties/uat-properties.yaml",
-        "properties/uat-secure-properties.yaml"
+        "properties/uat-secure-properties.yaml",
+        "dw/test/internal/Utils.dwl",
+        "dw/core/Objects.dwl",
+        "dw/System.dwl",
+        "dw/core/Arrays.dwl",
+        "dw/core/Binaries.dwl",
+        "dw/util/Tree.dwl",
+        "dw/core/Numbers.dwl",
+        "dw/util/Diff.dwl",
+        "dw/test/Asserts.dwl",
+        "dw/core/URL.dwl",
+        "dw/util/Timer.dwl",
+        "dw/core/Strings.dwl",
+        "dw/Crypto.dwl",
+        "MunitTools.dwl",
+        "dw/module/Multipart.dwl",
+        "dw/Runtime.dwl",
+        "dw/Core.dwl",
+        "dw/util/Values.dwl",
+        "dw/extension/DataFormat.dwl"
       ]
     }
   },
   "bundleDescriptorLoader": {
     "id": "mule",
     "attributes": {}
-  }
+  },
+  "javaSpecificationVersions": [
+    "17"
+  ]
 }
