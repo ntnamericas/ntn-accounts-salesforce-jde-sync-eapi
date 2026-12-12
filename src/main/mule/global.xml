@@ -1,17 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<mule xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway"
+<mule xmlns:os="http://www.mulesoft.org/schema/mule/os"
+	xmlns:outlook365="http://www.mulesoft.org/schema/mule/outlook365"
+	xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway"
 	xmlns:email="http://www.mulesoft.org/schema/mule/email"
-	xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit"
+	xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+	xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit"
 	xmlns:http="http://www.mulesoft.org/schema/mule/http"
-	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
 http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd 
 http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
 http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd
 http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
-http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd">
-	<configuration-properties doc:name="Configuration properties" doc:id="5e893985-a01e-4b24-a526-1c05378bb6a0" file="properties/${env}-properties.yaml" />
-		<http:request-config name="mockHttpsRequest"
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd
+http://www.mulesoft.org/schema/mule/outlook365 http://www.mulesoft.org/schema/mule/outlook365/current/mule-outlook365.xsd
+http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
+	<configuration-properties
+		doc:name="Configuration properties"
+		doc:id="5e893985-a01e-4b24-a526-1c05378bb6a0"
+		file="properties/${env}-properties.yaml" />
+	<http:request-config name="mockHttpsRequest"
 		doc:name="HTTPS Request configuration"
 		doc:id="5b8efa0f-b1e8-426c-97ce-c23e5b4cb562">
 		<http:request-connection protocol="HTTPS"
@@ -25,14 +36,23 @@ http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/m
 			<http:query-param key="foo" value="bar" />
 		</http:default-query-params>
 	</http:request-config>
-	<http:listener-config name="ntn-eapi-listener" doc:name="HTTP Listener config" doc:id="e915db0c-d423-4ed8-ae4e-227135233a4c" basePath="/api/v1">
-		<http:listener-connection host="${http.host}" port="${http.port}" readTimeout="${http.timeout}" />
+	<http:listener-config name="ntn-eapi-listener"
+		doc:name="HTTP Listener config"
+		doc:id="e915db0c-d423-4ed8-ae4e-227135233a4c" basePath="/api/v1">
+		<http:listener-connection host="${http.host}"
+			port="${http.port}" readTimeout="${http.timeout}" />
 	</http:listener-config>
-	<global-property doc:name="Global Property" doc:id="11529301-14b5-4561-b8ce-16629e39896d" name="encrypt.key" value="secure12345" />
-	<configuration-properties doc:name="Configuration properties" doc:id="f8806053-07fb-4866-8278-eee61e370a1a" file="properties/common.yaml" />
-	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="9f2c29d0-a3f2-486b-b736-99ff50704b8f" file="properties/${env}-secure-properties.yaml" key="${encrypt.key}" >
-		<secure-properties:encrypt algorithm="Blowfish" />
-	</secure-properties:config>	
+	<configuration-properties
+		doc:name="Configuration properties"
+		doc:id="f8806053-07fb-4866-8278-eee61e370a1a"
+		file="properties/common.yaml" />
+	<secure-properties:config
+		name="Secure_Properties_Config" doc:name="Secure Properties Config"
+		doc:id="9f2c29d0-a3f2-486b-b736-99ff50704b8f"
+		file="properties/${env}-secure-properties.yaml" key="${encrypt.key}">
+		<secure-properties:encrypt
+			algorithm="Blowfish" />
+	</secure-properties:config>
 	<email:smtp-config name="Email_SMTP1"
 		doc:name="Email SMTP" doc:id="91508375-cc77-442f-9b13-7a68be29c0d9">
 		<email:smtp-connection host="${smtp.host}"
@@ -44,13 +64,48 @@ http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/m
 			</email:properties>
 		</email:smtp-connection>
 	</email:smtp-config>
-		<http:request-config name="NTN-accounts-papi" doc:name="HTTP Request configuration" doc:id="f7fa9ff9-fa9a-43d6-9f45-cce8a5d88fcf" >
-		<http:request-connection host="${papi.host}" port="${papi.port}" connectionIdleTimeout="300000" protocol="HTTPS"/>
+	<http:request-config name="NTN-accounts-papi"
+		doc:name="HTTP Request configuration"
+		doc:id="f7fa9ff9-fa9a-43d6-9f45-cce8a5d88fcf">
+		<http:request-connection host="${papi.host}"
+			port="${papi.port}" connectionIdleTimeout="300000" protocol="HTTPS" />
 	</http:request-config>
-		<apikit:config outboundHeadersMapName="outboundHeadersMapName" httpStatusVarName="httpStatus" doc:name="Router" doc:id="a1b0f697-188a-462e-95b5-ba0d7b364ca2" name="Router" api="ntn-accounts-salesforce-jde-sync-eapi.raml" >
-		<apikit:flow-mappings >
-			<apikit:flow-mapping resource="/accounts" action="get" flow-ref="ntn-account-updateFlow" />
-			<apikit:flow-mapping resource="/accounts" action="post" flow-ref="ntn-account-updateFlow" />
+	<apikit:config
+		outboundHeadersMapName="outboundHeadersMapName"
+		httpStatusVarName="httpStatus" doc:name="Router"
+		doc:id="a1b0f697-188a-462e-95b5-ba0d7b364ca2" name="Router"
+		api="ntn-accounts-salesforce-jde-sync-eapi.raml">
+		<apikit:flow-mappings>
+			<apikit:flow-mapping resource="/accounts"
+				action="get" flow-ref="ntn-account-updateFlow" />
+			<apikit:flow-mapping resource="/accounts"
+				action="post" flow-ref="ntn-account-updateFlow" />
 		</apikit:flow-mappings>
 	</apikit:config>
+	<outlook365:outlook365-config
+		name="Outlook365_Outlook365_Config"
+		doc:name="Outlook365 Outlook365 Config"
+		doc:id="0e3c99fe-9eaa-4428-9913-04905fdf1062">
+		<outlook365:oauth-client-credentials-connection
+			baseUrl="${outlook.BaseURL}">
+			<outlook365:oauth-client-credentials
+				clientId="${secure::outlook.client_id}"
+				clientSecret="${secure::outlook.client_secret}"
+				tokenUrl="${outlook.tokenURL}" scopes="${outlook.scopes}" />
+			<outlook365:oauth-store-config
+				objectStore="Object_store" />
+		</outlook365:oauth-client-credentials-connection>
+	</outlook365:outlook365-config>
+	<os:config name="ObjectStore_Config-outlook"
+		doc:name="ObjectStore Config"
+		doc:id="36957b35-75bd-41fe-a1e0-88bcfca15c39">
+		<os:connection>
+			<reconnection />
+		</os:connection>
+	</os:config>
+	<os:object-store name="Object_store"
+		doc:name="Object store" doc:id="1cf3572b-ff1e-40d3-bfe9-c9647d85322f"
+		maxEntries="${objectstore.maxEntry}" entryTtl="${objectstore.ttl}"
+		expirationInterval="${objectstore.expInterval}"
+		config-ref="ObjectStore_Config-outlook" />
 </mule>
